@@ -414,7 +414,7 @@ if st.button("Find My Career"):
   if not skills.strip() and not interests.strip():
         st.warning("Please enter your skills or interests.")
  
- else:
+else:
         student_profile = skills + " " + interests
  
         student_vector = vectorizer.transform(
