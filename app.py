@@ -355,11 +355,11 @@ print(cyber_jobs['Job Title'].unique())
 # Commented out IPython magic to ensure Python compatibility.
 
 
- import streamlit as st
- import pandas as pd
- import matplotlib.pyplot as plt 
- from sklearn.feature_extraction.text import TfidfVectorizer
- from sklearn.metrics.pairwise import cosine_similarity
+import streamlit as st
+import pandas as pd
+import matplotlib.pyplot as plt 
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
  
  st.set_page_config(
      page_title="AI Career Compass",
