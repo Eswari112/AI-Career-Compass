@@ -299,13 +299,11 @@ print("Skill Match Percentage:", round(match_percentage, 2), "%")
 import matplotlib.pyplot as plt
 
 labels = ['Matched Skills', 'Missing Skills']
-
 values = [len(matched_skills), len(missing_skills)]
 
 fig, ax = plt.subplots(figsize=(7, 5))
 
 ax.bar(labels, values)
-
 ax.set_title(f"{career_name} - Skill Gap Analysis")
 ax.set_xlabel("Skill Category")
 ax.set_ylabel("Number of Skills")
