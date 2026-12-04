@@ -539,24 +539,7 @@ print("App file exists:", os.path.exists('/content/app.py'))
 print("App file size:", os.path.getsize('/content/app.py'))
 
 
-!sleep 5
-!cat /content/streamlit.log
 
-!curl --max-time 5 -I http://127.0.0.1:8501
-
-!which cloudflared
-
-!command -v cloudflared || echo "cloudflared is not installed"
-
-!wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb -O cloudflared.deb && dpkg -i cloudflared.deb
-
-!cloudflared tunnel --url http://127.0.0.1:8501
-
-!grep -n -E "Skill Gap|matched|missing|st.metric|selectbox" /content/app.py
-
-!sed -n '85,170p' /content/app.py
-
-!streamlit run /content/app.py > /content/streamlit.log 2>&1 &
 
 !cat /content/streamlit.log
 
