@@ -335,7 +335,7 @@ cyber_jobs = df[
 
 print(cyber_jobs['Job Title'].unique())
 
-!pip install streamlit
+
 
 # Commented out IPython magic to ensure Python compatibility.
 # %%writefile app.py
