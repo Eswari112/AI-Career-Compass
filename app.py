@@ -538,7 +538,6 @@ import os
 print("App file exists:", os.path.exists('/content/app.py'))
 print("App file size:", os.path.getsize('/content/app.py'))
 
-!streamlit run /content/app.py > /content/streamlit.log 2>&1 &
 
 !sleep 5
 !cat /content/streamlit.log
