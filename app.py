@@ -275,6 +275,23 @@ match_percentage = (
                                                                                                                                                                                                     len(matched_skills) / len(required_skill_list) * 100
                                                                                                                                                                                                             if required_skill_list else 0
                                                                                                                                                                                                                 )
+import matplotlib.pyplot as plt
+
+labels = ['Matched Skills', 'Missing Skills']
+
+values = [len(matched_skills), len(missing_skills)]
+
+fig, ax = plt.subplots(figsize=(7, 5))
+
+ax.bar(labels, values)
+
+ax.set_title(f"{career_name} - Skill Gap Analysis")
+ax.set_xlabel("Skill Category")
+ax.set_ylabel("Number of Skills")
+
+st.pyplot(fig)
+plt.close(fig)
+
 
 print("Career:", career_name)
 print("Required Skills:", required_skill_list)
@@ -340,7 +357,7 @@ print(cyber_jobs['Job Title'].unique())
 # 
 # import streamlit as st
 # import pandas as pd
-# 
+# import matplotlib.pyplot as plt 
 # from sklearn.feature_extraction.text import TfidfVectorizer
 # from sklearn.metrics.pairwise import cosine_similarity
 # 
