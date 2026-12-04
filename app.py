@@ -361,7 +361,7 @@ import matplotlib.pyplot as plt
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
  
- st.set_page_config(
+st.set_page_config(
      page_title="AI Career Compass",
          page_icon="🎯"
          )
