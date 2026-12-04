@@ -60,7 +60,7 @@ for job in sorted(df['Job Title'].unique()):
           print(job)
 
 import matplotlib.pyplot as plt
-
+import streamlit as st
 df['Job Title'].value_counts().head(15).plot(
     kind='bar',
         figsize=(12, 5)
