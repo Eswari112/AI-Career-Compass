@@ -546,12 +546,12 @@ print(cyber_jobs['Job Title'].unique())
 
 import os
 
-print(os.path.exists('/content/app.py'))
+print(os.path.exists('app.py'))
 
 import os
 
-print("App file exists:", os.path.exists('/content/app.py'))
-print("App file size:", os.path.getsize('/content/app.py'))
+print("App file exists:", os.path.exists('app.py'))
+print("App file size:", os.path.getsize('app.py'))
 
 
 
