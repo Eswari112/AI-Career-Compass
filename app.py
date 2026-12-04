@@ -389,47 +389,8 @@ df["Career_Profile"] = (
 vectorizer = TfidfVectorizer(stop_words="english")
 tfidf_matrix = vectorizer.fit_transform(df["Career_Profile"])
  
-                         # Student input
-st.subheader("Enter Your Profile")
+                        
  
-
-
-
-
-skills = st.text_input(
-      "Enter your skills (comma separated)",
-       placeholder="Python, SQL, Machine Learning"
-  )
- 
-interests = st.text_input(
- 
- 
- 
-       "Enter your interests",
-        placeholder="Artificial Intelligence, Data Science"
-  )
- 
-if st.button("Find My Career"):
- 
-  if not skills.strip() and not interests.strip():
-        st.warning("Please enter your skills or interests.")
- 
-else:
-        student_profile = skills + " " + interests
- 
-        student_vector = vectorizer.transform(
-        [student_profile]
-  )
- 
-        scores = cosine_similarity(
-        student_vector,
- 
- 
- 
-        tfidf_matrix
-  )[0]
- 
-        top_indices = scores.argsort()[::-1][:5]
  
 
 # Student input
