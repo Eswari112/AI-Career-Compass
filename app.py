@@ -541,6 +541,3 @@ print("App file size:", os.path.getsize('/content/app.py'))
 
 
 
-!cat /content/streamlit.log
-
-!cloudflared tunnel --url http://127.0.0.1:8501
