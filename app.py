@@ -429,11 +429,11 @@ else:
         tfidf_matrix
   )[0]
  
-top_indices = scores.argsort()[::-1][:5]
+ top_indices = scores.argsort()[::-1][:5]
  
-st.subheader("Your Top 5 Career Recommendations")
+ st.subheader("Your Top 5 Career Recommendations")
  
-for index in top_indices:
+ for index in top_indices:
     st.write(
        f"**{df.iloc[index]['Job Title']}** "
        f"- Similarity: {scores[index]:.3f}"
