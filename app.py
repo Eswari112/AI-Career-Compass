@@ -431,88 +431,144 @@ else:
  
         top_indices = scores.argsort()[::-1][:5]
  
+
+# Student input
+st.subheader("Enter Your Profile")
+
+skills = st.text_input(
+    "Enter your skills (comma separated)",
+    placeholder="Python, SQL, Machine Learning"
+)
+
+interests = st.text_input(
+    "Enter your interests",
+    placeholder="Artificial Intelligence, Data Science"
+)
+
+# Career recommendations
+if st.button("Find My Career"):
+
+    if not skills.strip() and not interests.strip():
+        st.warning("Please enter your skills or interests.")
+
+    else:
+        student_profile = skills + " " + interests
+
+        student_vector = vectorizer.transform([student_profile])
+
+        scores = cosine_similarity(
+            student_vector,
+            tfidf_matrix
+        )[0]
+
+        top_indices = scores.argsort()[::-1][:5]
+
         st.subheader("Your Top 5 Career Recommendations")
- 
+
+        recommended_career = None
+
         for index in top_indices:
-          st.write(
-           f"**{df.iloc[index]['Job Title']}** "
-           f"- Similarity: {scores[index]:.3f}"
-    )
- 
-                                                                                                                                                                                                                             # Skill gap analysis
+            job_title = df.iloc[index]["Job Title"]
+
+            st.write(
+                f"**{job_title}** - Similarity: {scores[index]:.3f}"
+            )
+
+        # Save the top recommended career
+        recommended_career = df.iloc[top_indices[0]]["Job Title"]
+
+        st.session_state["recommended_career"] = recommended_career
+        st.session_state["student_skills"] = skills
+
+
+# Skill Gap Analysis
 st.subheader("Skill Gap Analysis")
- 
-career_titles = sorted(df["Job Title"].unique())
- 
+
+career_titles = sorted(df["Job Title"].dropna().unique())
+
+default_career = st.session_state.get(
+    "recommended_career",
+    career_titles[0]
+)
+
+default_index = (
+    career_titles.index(default_career)
+    if default_career in career_titles else 0
+)
+
 selected_career = st.selectbox(
- 
- 
+    "Select a career for skill gap analysis",
+    career_titles,
+    index=default_index
+)
 
-      "Select a career for skill gap analysis",
-
- career_titles
-                                                                                                                                                                                                                                                                                     )
-
- # Get selected career details
+# Get selected career details
 career_data = df[
-     df["Job Title"].astype(str).str.strip().str.lower()
-         == selected_career.strip().lower()
-         ]
- 
+    df["Job Title"].astype(str).str.strip().str.lower()
+    == selected_career.strip().lower()
+]
+
 if career_data.empty:
-             st.error("Career details not found.")
- 
+    st.error("Career details not found.")
+
 else:
-                 # Extract required skills
-                     required_skills = [
-                             skill.strip()
-                                     for skill in career_data.iloc[0]["Skills"].replace(";", ",").split(",")
-                                             if skill.strip()
-                                                 ]
- 
-                                                     # Get student's skills
-student_skills = {
-                                                                 skill.strip().lower()
-                                                                         for skill in skills.replace(";", ",").split(",")
-                                                                                 if skill.strip()
-                                                                                     }
- 
-                                                                                         # Compare skills
-matched = [
-                                                                                                     skill for skill in required_skills
-                                                                                                             if skill.lower() in student_skills
-                                                                                                                 ]
- 
-missing = [
-                                                                                                                             skill for skill in required_skills
-                                                                                                                                     if skill.lower() not in student_skills
-                                                                                                                                         ]
- 
-                                                                                                                                             # Calculate percentage
-total_skills = len(required_skills)
-percentage = (
-                                                                                                                                                             len(matched) / total_skills * 100
-                                                                                                                                                                     if total_skills > 0 else 0
-                                                                                                                                                                         )
- 
-                                                                                                                                                                             # Display results
-st.write("**Selected Career:**", selected_career)
-st.write("**Skills you already have:**", matched)
-st.write("**Skills to develop:**", missing)
- 
-st.metric(
-                                                                                                                                                                                                     "Skill Match Percentage",
-                                                                                                                                                                                                             f"{percentage:.2f}%"
-                                                                                                                                                                                                                 )
- 
-                                                                                                                                                                                                                     # Skill gap chart
-chart_data = pd.DataFrame({
-                                                                                                                                                                                                                                 "Number of Skills": [len(matched), len(missing)]
-                                                                                                                                                                                                                                     }, index=["Matched Skills", "Missing Skills"])
+    # Extract required skills
+    required_skills = [
+        skill.strip()
+        for skill in str(career_data.iloc[0]["Skills"])
+        .replace(";", ",").split(",")
+        if skill.strip()
+    ]
 
-st.subheader("Skill Gap Chart")
-st.bar_chart(chart_data)
+    # Get student's skills
+    student_input = st.session_state.get("student_skills", skills)
 
+    student_skills = {
+        skill.strip().lower()
+        for skill in student_input.replace(";", ",").split(",")
+        if skill.strip()
+    }
+
+    # Compare skills
+    matched_skills = [
+        skill for skill in required_skills
+        if skill.lower() in student_skills
+    ]
+
+    missing_skills = [
+        skill for skill in required_skills
+        if skill.lower() not in student_skills
+    ]
+
+    # Calculate percentage
+    total_skills = len(required_skills)
+
+    match_percentage = (
+        len(matched_skills) / total_skills * 100
+        if total_skills > 0 else 0
+    )
+
+    # Display results
+    st.write("**Selected Career:**", selected_career)
+    st.write("**Skills You Already Have:**", matched_skills)
+    st.write("**Skills You Need to Develop:**", missing_skills)
+
+    st.metric(
+        "Skill Match Percentage",
+        f"{match_percentage:.2f}%"
+    )
+
+    # Skill gap chart
+    chart_data = pd.DataFrame(
+        {"Number of Skills": [
+            len(matched_skills),
+            len(missing_skills)
+        ]},
+        index=["Matched Skills", "Missing Skills"]
+    )
+
+    st.subheader("Skill Gap Chart")
+    st.bar_chart(chart_data)
 
 import os
 
