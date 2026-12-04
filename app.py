@@ -356,7 +356,7 @@ print(cyber_jobs['Job Title'].unique())
 # 
 #         # Load dataset
 # df = pd.read_csv(
-#             "/content/Top_207_IT_Job_Roles_Skills_Dataset.csv"
+#             "Top_207_IT_Job_Roles_Skills_Dataset.csv"
 #             )
 # 
 # df = df.drop_duplicates()
