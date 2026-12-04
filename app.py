@@ -433,10 +433,10 @@ else:
  
         st.subheader("Your Top 5 Career Recommendations")
  
- for index in top_indices:
-    st.write(
-       f"**{df.iloc[index]['Job Title']}** "
-       f"- Similarity: {scores[index]:.3f}"
+        for index in top_indices:
+          st.write(
+           f"**{df.iloc[index]['Job Title']}** "
+           f"- Similarity: {scores[index]:.3f}"
     )
  
                                                                                                                                                                                                                              # Skill gap analysis
