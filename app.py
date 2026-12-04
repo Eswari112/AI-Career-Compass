@@ -12,7 +12,7 @@ print(os.listdir('/'))
 
 import pandas as pd
 
-df = pd.read_csv('/content/Top_207_IT_Job_Roles_Skills_Dataset.csv')
+df = pd.read_csv('Top_207_IT_Job_Roles_Skills_Dataset.csv')
 
 print("Dataset loaded successfully!")
 
